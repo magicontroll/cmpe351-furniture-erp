@@ -8,16 +8,33 @@ Individual CMPE351 project. Target: PostgreSQL 17 (the assignment also permits 1
 
 ## Current status
 
-Initial repository upload: scenario selection, project scope, actors, business rules and design assumptions. The requirements are a draft; the enforcement mechanisms described there are planned and have not been implemented.
+M1 design package: requirements, ER diagram v1 (24 entities), and B2/B3 normalization with a PostgreSQL reconstruction check. The enforcement mechanisms described in the design are planned and have not been implemented.
 
-Additional ER and normalization drafts have been prepared locally and will be reviewed before being uploaded separately. The ERP schema, build script and final-project tests are not implemented yet. No milestone tag or classroom submission has been created. A collaborator invitation has been sent to `malibayram`.
+The ERP schema, build script and final-project tests are not implemented yet. No milestone tag or classroom submission has been created. Lecturer `malibayram` has accepted collaborator access (verified 26 November 2026). No feedback issues were present at that check.
 
 - [Assignment](docs/PROJECT_SPEC.md)
 - [Requirements and enforcement plan](docs/REQUIREMENTS.md)
+- [Requirements PDF](docs/REQUIREMENTS.pdf)
+- [ER diagram v1](docs/ER.pdf), [editable diagram](docs/ER.svg) and [model notes](docs/ER_MODEL.md)
+- [ER notes PDF](docs/ER_NOTES.pdf)
+- [B2/B3 normalization](docs/NORMALIZATION.md) and [PDF](docs/NORMALIZATION.pdf)
+- [Verification status](docs/VALIDATION.md) and [PostgreSQL output](docs/normalization-output.txt)
+
+## Verification and reproduction
+
+The reconstruction sample creates temporary tables and rolls back:
+
+```sh
+psql -X -v ON_ERROR_STOP=1 -d cmpe351 -f sql/normalization_check.sql
+```
+
+Use PostgreSQL 16 or 17; [local connection guide](docs/LOCAL_POSTGRES.md). The expected notice is `PASS: atomic and telephone reconstructions match in both directions`.
+
+To regenerate documents: install Node.js with `@viz-js/viz` resolvable by Node, and Python with `reportlab`, `pypdf` and `Pillow`. Run `node tools/render_er.cjs`, then `python tools/render_m1.py`, then `python tools/check_m1.py`. PDF generation currently uses Windows Arial fonts. Poppler previews are optional; the checker skips the contact sheet when previews are absent. This is a document toolchain, not the required final database build.sh.
 
 ## Next steps
 
-Review the requirements, refine the ER diagram, and add the B2/B3 normalization work with its verification evidence. M1 requires all three; this first upload is not a completed milestone submission.
+Review the M1 package and lecturer feedback, then create the m1 tag on the reviewed commit and submit its repository URL/tag by 29 November. The salary access conflict identified in REQUIREMENTS.md remains an explicit clarification item for final security implementation.
 
 ## Feedback
 

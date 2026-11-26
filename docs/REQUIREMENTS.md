@@ -15,7 +15,7 @@
 | Accountant | Issue invoices, record payments, inspect receivables | accountant |
 | HR officer | Maintain employee and salary records | hr_officer |
 | Administrator | Manage reference data, operational access and configuration | erp_admin |
-| Auditor | Inspect all data and audit history without changing data | auditor |
+| Auditor | Inspect operational data and audit history without changing data; salary scope is unresolved below | auditor |
 
 The story names a purchasing officer but the required seven roles do not contain a purchasing role. This draft retains the seven required roles and documents administrative procurement access rather than silently inventing an eighth required role. Operational purchasing access can be split later if needed.
 

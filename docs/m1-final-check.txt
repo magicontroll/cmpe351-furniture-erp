@@ -1,0 +1,43 @@
+M1 verification: 29 November 2026 (Europe/Istanbul)
+Fresh database created from template0: cmpe351_m1_check_20261129_47bccf
+Command: psql -X -h 127.0.0.1 -p 54329 -U cmpe351_owner -w -d <fresh_database> -v ON_ERROR_STOP=1 -f sql/normalization_check.sql
+                                 version                                  |         current_database
+--------------------------------------------------------------------------+----------------------------------
+ PostgreSQL 17.12 on x86_64-windows, compiled by msvc-19.44.35230, 64-bit | cmpe351_m1_check_20261129_47bccf
+(1 row)
+
+ user_tables_before
+--------------------
+                  0
+(1 row)
+
+BEGIN
+CREATE TABLE
+INSERT 0 5
+SELECT 3
+ALTER TABLE
+SELECT 3
+ALTER TABLE
+SELECT 2
+ALTER TABLE
+SELECT 3
+ALTER TABLE
+SELECT 2
+ALTER TABLE
+SELECT 4
+ALTER TABLE
+SELECT 5
+ALTER TABLE
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+DO
+psql:sql/normalization_check.sql:54: NOTICE:  PASS: atomic and telephone reconstructions match in both directions
+ROLLBACK
+ user_tables_after
+-------------------
+                 0
+(1 row)
+
+psql verification exit code: 0

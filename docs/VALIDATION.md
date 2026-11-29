@@ -1,4 +1,4 @@
-# M1 validation status — updated 26 November 2026
+# M1 validation status — updated 29 November 2026
 
 ## Performed
 
@@ -33,3 +33,10 @@ Next step: review the M1 design and prepare Git version history before creating 
 - Re-ran exhaustive candidate-key checks successfully. Rendered PDF previews and inspected document pages and the revised ER overview.
 - Re-executed sql/normalization_check.sql on the local PostgreSQL instance on 26 November: exit code 0, both reconstruction checks PASS, followed by ROLLBACK. Refreshed normalization-output.txt with this actual run.
 - The M1 package is prepared for review; this status does not claim implementation of the operational database or submission to the classroom.
+
+## Final M1 check — 29 November 2026
+
+- Checked lecturer issues #1 and #2. Both request further M2 work; #1 also requests a clean-database normalization run.
+- Created a separate database from template0, confirmed zero user tables, ran sql/normalization_check.sql using PostgreSQL 17.12 and ON_ERROR_STOP=1, and confirmed PASS, ROLLBACK and zero persistent user tables afterward. Exit code 0. Full version/command/output: m1-final-check.txt.
+- Re-ran tools/check_m1.py: exhaustive candidate-key enumeration and all four PDF extraction checks passed. The PDFs are unchanged from the 26 November visual review.
+- M1 deliverable coverage and remaining feedback are recorded in M1_REVIEW.md. The full ERP schema/build remains M2 work. No classroom submission was performed.

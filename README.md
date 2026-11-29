@@ -10,7 +10,7 @@ Individual CMPE351 project. Target: PostgreSQL 17 (the assignment also permits 1
 
 M1 design package: requirements, ER diagram v1 (24 entities), and B2/B3 normalization with a PostgreSQL reconstruction check. The enforcement mechanisms described in the design are planned and have not been implemented.
 
-The ERP schema, build script and final-project tests are not implemented yet. No milestone tag or classroom submission has been created. Lecturer `malibayram` has accepted collaborator access (verified 26 November 2026). No feedback issues were present at that check.
+The ERP schema, build script and final-project tests are not implemented yet. M1 delivery uses Git tag `m1`; classroom submission must be made separately. Lecturer `malibayram` has accepted collaborator access. Reviews [#1](https://github.com/magicontroll/cmpe351-furniture-erp/issues/1) and [#2](https://github.com/magicontroll/cmpe351-furniture-erp/issues/2) were checked on 29 November 2026 and remain open: clean-database normalization verification is recorded below; the requested M2 schema work is still pending.
 
 - [Assignment](docs/PROJECT_SPEC.md)
 - [Requirements and enforcement plan](docs/REQUIREMENTS.md)
@@ -19,6 +19,7 @@ The ERP schema, build script and final-project tests are not implemented yet. No
 - [ER notes PDF](docs/ER_NOTES.pdf)
 - [B2/B3 normalization](docs/NORMALIZATION.md) and [PDF](docs/NORMALIZATION.pdf)
 - [Verification status](docs/VALIDATION.md) and [PostgreSQL output](docs/normalization-output.txt)
+- [Final M1 review](docs/M1_REVIEW.md) and [fresh-database command/version/assertion output](docs/m1-final-check.txt)
 
 ## Verification and reproduction
 
@@ -34,7 +35,7 @@ To regenerate documents: install Node.js with `@viz-js/viz` resolvable by Node, 
 
 ## Next steps
 
-Review the M1 package and lecturer feedback, then create the m1 tag on the reviewed commit and submit its repository URL/tag by 29 November. The salary access conflict identified in REQUIREMENTS.md remains an explicit clarification item for final security implementation.
+Submit the repository URL and `m1` tag to the classroom M1 entry by 29 November, 23:59 UTC+03:00. Then begin M2 with the requested project-scoped reset, BOM/stock movement constraints, seed data and reproducible invalid-movement assertions. The salary access conflict identified in REQUIREMENTS.md remains an explicit clarification item for final security implementation.
 
 ## Feedback
 

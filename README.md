@@ -8,9 +8,9 @@ Individual CMPE351 project. Target: PostgreSQL 17 (the assignment also permits 1
 
 ## Current status
 
-M1 design package: requirements, ER diagram v1 (24 entities), and B2/B3 normalization with a PostgreSQL reconstruction check. The enforcement mechanisms described in the design are planned and have not been implemented.
+M1 design package: requirements, ER diagram v1 (24 entities), and B2/B3 normalization with a PostgreSQL reconstruction check. M1 uses Git tag `m1` and has a separate classroom submission.
 
-The ERP schema, build script and final-project tests are not implemented yet. M1 delivery uses Git tag `m1`; classroom submission must be made separately. Lecturer `malibayram` has accepted collaborator access. Reviews [#1](https://github.com/magicontroll/cmpe351-furniture-erp/issues/1) and [#2](https://github.com/magicontroll/cmpe351-furniture-erp/issues/2) were checked on 29 November 2026 and remain open: clean-database normalization verification is recorded below; the requested M2 schema work is still pending.
+M2 starts with nine tables for departments, employees, warehouses, items, product and material subtypes, BOM lines, stock balances and stock movements. The initial constraints cover BOM keys, on-hand quantities and movement directions. Transactional ledger reconciliation, document references, and transfer pairing require the order schemas and routines. Seed data, business queries and views remain part of M2.
 
 - [Assignment](docs/PROJECT_SPEC.md)
 - [Requirements and enforcement plan](docs/REQUIREMENTS.md)
@@ -22,6 +22,18 @@ The ERP schema, build script and final-project tests are not implemented yet. M1
 - [Final M1 review](docs/M1_REVIEW.md) and [fresh-database command/version/assertion output](docs/m1-final-check.txt)
 
 ## Verification and reproduction
+
+With `psql` on `PATH`, create an empty database and run the initial M2 build and inventory check from the repository root:
+
+```sh
+createdb cmpe351_m2_check
+sh build.sh -d cmpe351_m2_check
+psql -X -v ON_ERROR_STOP=1 -d cmpe351_m2_check -f sql/check_m2_inventory.sql
+```
+
+The check rolls back its sample data. Expect three `PASS` notices, including `stock_movement_quantity_direction` rejecting a positive stock issue with SQLSTATE `23514`. The check catches the expected SQL errors, so the expected `psql` exit code is `0`. With `ON_ERROR_STOP`, an unexpected SQL error in the script exits with code `3`.
+
+On 9 December 2026, both SQL files ran in a fresh `template0` database using PostgreSQL 17.12 in single-user mode. The schema created nine tables. All three inventory checks passed, including the BOM foreign key rejection (`23503`) and the movement direction rejection (`23514`). The BOM and movement tables remained empty after rollback. This run verified the SQL scripts directly.
 
 The reconstruction sample creates temporary tables and rolls back:
 
@@ -35,7 +47,7 @@ To regenerate documents: install Node.js with `@viz-js/viz` resolvable by Node, 
 
 ## Next steps
 
-Submit the repository URL and `m1` tag to the classroom M1 entry by 29 November, 23:59 UTC+03:00. Then begin M2 with the requested project-scoped reset, BOM/stock movement constraints, seed data and reproducible invalid-movement assertions. The salary access conflict identified in REQUIREMENTS.md remains an explicit clarification item for final security implementation.
+Continue M2 with the remaining business tables, project-scoped reset, seed data, queries and views. The salary access conflict identified in REQUIREMENTS.md remains an explicit clarification item for final security implementation.
 
 ## Feedback
 
@@ -47,4 +59,4 @@ M1: 29 November 2026; M2: 13 December 2026; Final: 27 December 2026. All deadlin
 
 ## AI assistance
 
-OpenAI Codex assisted with assignment analysis, the initial requirements and ER design, normalization explanations, verification scripts and document preparation. The student must review, understand and be able to modify all submitted work. No real database performance or concurrency results have been produced.
+OpenAI Codex assisted with assignment analysis, the initial requirements and ER design, normalization explanations, verification scripts and document preparation. It also assisted with the initial M2 schema, build script and inventory checks. The student must review, understand and be able to modify all submitted work. No real database performance or concurrency results have been produced.

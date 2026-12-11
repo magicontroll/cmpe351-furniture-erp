@@ -10,7 +10,7 @@ Individual CMPE351 project. Target: PostgreSQL 17 (the assignment also permits 1
 
 M1 design package: requirements, ER diagram v1 (24 entities), and B2/B3 normalization with a PostgreSQL reconstruction check. M1 uses Git tag `m1` and has a separate classroom submission.
 
-M2 starts with nine tables for departments, employees, warehouses, items, product and material subtypes, BOM lines, stock balances and stock movements. The initial constraints cover BOM keys, on-hand quantities and movement directions. Transactional ledger reconciliation, document references, and transfer pairing require the order schemas and routines. Seed data, business queries and views remain part of M2.
+M2 implements the 24-table ERP schema, deterministic 2026 sample data, 20 business queries and five views. The schema covers sales, purchasing, production, inventory, invoicing, payments and employees. The sample ledger reconciles with warehouse balances and source documents. Transactional enforcement for live operations is part of the final milestone.
 
 - [Assignment](docs/PROJECT_SPEC.md)
 - [Requirements and enforcement plan](docs/REQUIREMENTS.md)
@@ -23,17 +23,21 @@ M2 starts with nine tables for departments, employees, warehouses, items, produc
 
 ## Verification and reproduction
 
-With `psql` on `PATH`, create an empty database and run the initial M2 build and inventory check from the repository root:
+With `psql` and `createdb` on `PATH`, run these commands from the repository root. Use your normal PostgreSQL connection settings. On Windows, run the shell command under Git Bash.
 
 ```sh
 createdb cmpe351_m2_check
 sh build.sh -d cmpe351_m2_check
 psql -X -v ON_ERROR_STOP=1 -d cmpe351_m2_check -f sql/check_m2_inventory.sql
+psql -X -v ON_ERROR_STOP=1 -d cmpe351_m2_check -f sql/check_m2.sql
+psql -X -v ON_ERROR_STOP=1 -d cmpe351_m2_check -f sql/10_queries.sql
 ```
 
-The check rolls back its sample data. Expect three `PASS` notices, including `stock_movement_quantity_direction` rejecting a positive stock issue with SQLSTATE `23514`. The check catches the expected SQL errors, so the expected `psql` exit code is `0`. With `ON_ERROR_STOP`, an unexpected SQL error in the script exits with code `3`.
+The test scripts roll back their changes. The inventory test covers separate balances for the same item in two warehouses and rejects a duplicate at one warehouse (`23505`), a product used as a BOM material (`23503`) and a positive stock issue (`23514`). The M2 check verifies the seed volumes, 2026 activity, ledger and financial totals. It also demonstrates an allowed update through `v_open_sales_orders` and a rejected status change (`44000`). The expected `psql` exit code is `0` because the tests catch the expected violations. An unexpected SQL error with `ON_ERROR_STOP` exits with code `3`.
 
-On 9 December 2026, both SQL files ran in a fresh `template0` database using PostgreSQL 17.12 in single-user mode. The schema created nine tables. All three inventory checks passed, including the BOM foreign key rejection (`23503`) and the movement direction rejection (`23514`). The BOM and movement tables remained empty after rollback. This run verified the SQL scripts directly.
+On 11 December 2026, PostgreSQL 17.12 built the schema, views and seed in a fresh `template0` database in single-user mode. The build SQL took under two seconds, both M2 test suites passed, and all 20 business questions returned the row counts documented above each query. Q03 includes both required forms. The shell launcher was not timed in that run. Use `sql/00_reset.sql` only in an existing disposable project database if you need to explicitly drop and rebuild its ERP schema.
+
+The seed uses Turkish local dates, historical line prices and a mix of completed and in-progress documents. The suppliers, employees and customer records are synthetic. Inventory value uses the last received purchase cost and counts positions without a purchase price separately. ABC consumption uses the purchase cost at the movement date, with the preferred offer as the fallback.
 
 The reconstruction sample creates temporary tables and rolls back:
 
@@ -47,7 +51,7 @@ To regenerate documents: install Node.js with `@viz-js/viz` resolvable by Node, 
 
 ## Next steps
 
-Continue M2 with the remaining business tables, project-scoped reset, seed data, queries and views. The salary access conflict identified in REQUIREMENTS.md remains an explicit clarification item for final security implementation.
+The M2 classroom entry takes the repository URL and tag `m2`. Final work covers stored routines, triggers, privileges, performance and concurrency experiments, the report and the demo video. The salary access conflict identified in REQUIREMENTS.md remains an explicit clarification item for final security implementation.
 
 ## Feedback
 
@@ -59,4 +63,4 @@ M1: 29 November 2026; M2: 13 December 2026; Final: 27 December 2026. All deadlin
 
 ## AI assistance
 
-OpenAI Codex assisted with assignment analysis, the initial requirements and ER design, normalization explanations, verification scripts and document preparation. It also assisted with the initial M2 schema, build script and inventory checks. The student must review, understand and be able to modify all submitted work. No real database performance or concurrency results have been produced.
+OpenAI Codex assisted with assignment analysis, the initial requirements and ER design, normalization explanations, and the M2 SQL schema, data generator, queries, views, build and verification scripts. The student must review, understand and be able to modify all submitted work.

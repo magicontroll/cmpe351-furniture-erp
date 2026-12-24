@@ -6,9 +6,9 @@
 - Dağıtım: PostgreSQL'in [resmi Windows sayfasının](https://www.postgresql.org/download/windows/) yönlendirdiği [EDB ZIP dağıtımı](https://www.enterprisedb.com/download-postgresql-binaries).
 - İndirilen dosya: `postgresql-17.12-2-windows-x64-binaries.zip` (386262342 bayt).
 - Yerelde hesaplanan SHA-256: `520C8C6F19ABB3B31FA83EC5E486E2F769EEDD7593D94E60A7CDA8A5BFB4DF91`. Bu, indirme kaydıdır; satıcının yayımladığı bir checksum ile karşılaştırılmadı.
-- Çalıştırıcılar: `C:\cmpe351proje\.local\postgresql17\pgsql\bin`.
-- Veri klasörü: `C:\cmpe351proje\.local\pgdata17`.
-- Günlük: `C:\cmpe351proje\.local\postgresql.log`.
+- Çalıştırıcılar: `.local\postgresql17\pgsql\bin`.
+- Veri klasörü: `.local\pgdata17`.
+- Günlük: `.local\postgresql.log`.
 - Bağlantı: **127.0.0.1**, port **54329**, veritabanı **cmpe351**, kullanıcı **cmpe351_owner**.
 - Rastgele üretilen parola `.local/pgpass.conf` dosyasında; kimlik doğrulama SCRAM-SHA-256. Parola terminal çıktısına veya depoya yazılmadı.
 
@@ -64,7 +64,3 @@ Sunucuyu temiz biçimde durdur:
 ```
 
 Bu komut yalnızca proje kümesini durdurur; verileri silmez. Dosya Gezgini'nden çalışan veri klasörünü silme/taşıma.
-
-## Codex yürütme ortamına ilişkin not
-
-Bu oturumda sandbox içinden localhost TCP bağlantısı engellendi; bağlantı ve kalıcı arka plan başlatma işlemleri onaylı yükseltilmiş komutlarla yürütüldü. Kullanıcının normal PowerShell oturumunda aynı sandbox kısıtı bulunmaz. Arka planda `Start-Process` kullanılırsa `-WindowStyle Hidden` seçilir; `-Wait` bütün süreç ağacını bekleyebildiği için pg_ctl için kullanılmaz. Gerekirse dönen Process nesnesinin `WaitForExit()` metodu ile yalnızca pg_ctl'nin çıkışı beklenir.
